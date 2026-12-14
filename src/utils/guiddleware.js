@@ -68,6 +68,34 @@ export const getFlightAwareUrl = async (flightNumber) => {
     }
 };
 
+// Sets the On Air sign color
+export const setOnAirSign = async (payload) => {
+    try {
+        const res = await guiddlewareClient.post("/onairsign", payload);
+        return res.data;
+
+    } catch (error) {
+        throw reportError("guiddleware.setOnAirSign", error, {
+            context: {payload, status: error.response?.status, responseBody: error.response?.data},
+            userMessage: "❌ On Air sign error",
+        });
+    }
+};
+
+// Gets the On Air sign's reported state
+export const getOnAirSign = async () => {
+    try {
+        const res = await guiddlewareClient.get("/onairsign");
+        return res.data;
+
+    } catch (error) {
+        throw reportError("guiddleware.getOnAirSign", error, {
+            context: {status: error.response?.status, responseBody: error.response?.data},
+            userMessage: "❌ Couldn't read the On Air sign",
+        });
+    }
+};
+
 // Creates a Trello card
 export const createTrelloCard = async (payload) => {
     try {

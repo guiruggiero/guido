@@ -1,7 +1,7 @@
 // Imports
 import express from "express";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import {rateLimit} from "express-rate-limit";
 import multer from "multer";
 import {validateWhatsAppAuth, validateIndexAuth} from "./src/auth.js";
 import {receiveMessage, sendMessage} from "./src/messageHandler.js";

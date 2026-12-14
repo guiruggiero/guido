@@ -48,6 +48,8 @@ The same app also serves **Guindex** (`POST /guindex`), a separate webhook for t
 | `tools/getLockStatus.js` | Gets the front door lock's status, via Home Assistant |
 | `tools/lockDoor.js` | Locks the front door, via Home Assistant |
 | `tools/unlockDoor.js` | Unlocks the front door, via Home Assistant |
+| `tools/getOnAirSign.js` | Reads the On Air sign's reported color and `online`, via Guiddleware |
+| `tools/setOnAirSign.js` | Sets the On Air sign (`off`/`yellow`/`red`, optional hold `minutes`), via Guiddleware |
 | `tools/addToTrello.js` | Creates a Trello card, via Guiddleware |
 | `tools/searchTrelloCards.js` | Searches Trello card titles for an ID, via Guiddleware |
 | `tools/editTrelloCard.js` | Renames, notes, or moves an existing Trello card, via Guiddleware |
@@ -57,7 +59,7 @@ The same app also serves **Guindex** (`POST /guindex`), a separate webhook for t
 | File | Role |
 |---|---|
 | `utils/axiosClient.js` | HTTP retry client factory with exponential backoff |
-| `utils/guiddleware.js` | Axios client for the shared Guiddleware service (`guiruggiero/guiddleware`): `createReminder(payload)` (Google Tasks), `createExpense(payload)` (Settle Up), `createCalendarEvent(payload)`, `getFlightAwareUrl(flightNumber)`, `createTrelloCard(payload)`, `searchTrelloCards(query, limit?)`, `updateTrelloCard(id, payload)` |
+| `utils/guiddleware.js` | Axios client for the shared Guiddleware service (`guiruggiero/guiddleware`): `createReminder(payload)` (Google Tasks), `createExpense(payload)` (Settle Up), `createCalendarEvent(payload)`, `getFlightAwareUrl(flightNumber)`, `createTrelloCard(payload)`, `searchTrelloCards(query, limit?)`, `updateTrelloCard(id, payload)`, `setOnAirSign(payload)`, `getOnAirSign()` |
 | `utils/claudeCode.js` | Axios client for the Claude Code Gateway (`guiruggiero/guiddleware`, `claude-code/`, runs on code-server): `runPrompt(prompt)` |
 | `utils/homeAssistant.js` | Axios client for Home Assistant's REST API, running as a Docker container on runtime-server (same box as GuiDo, loopback-only — not reached via Guiddleware): `getLockState()`, `lockDoor()`, `unlockDoor()` |
 | `utils/reportError.js` | Shared error reporting helper |
@@ -72,7 +74,7 @@ The same app also serves **Guindex** (`POST /guindex`), a separate webhook for t
 4. One `generateContent` call to `gemini-3.8-flash` with `FunctionCallingConfigMode.ANY` — forced single tool call, no chat history, no clarifying questions possible
 5. The first tool call is executed, then a WhatsApp confirmation is sent via `sendMessage`
 
-Guindex keeps its own tool subset (`addReminder`, `addToSettleUp`, `addToTrello`, `trackFlight`, `lockDoor`) and its own registry/dispatch, deliberately separate from `llmCaller.js`'s. `addToCalendar`, `unlockDoor`, and `getLockStatus` are excluded on purpose. Errors are caught inside `handleGuindex` and reported to the user over WhatsApp, since there's nowhere else to surface them.
+Guindex keeps its own tool subset (`addReminder`, `addToSettleUp`, `addToTrello`, `trackFlight`, `lockDoor`, `setOnAirSign`) and its own registry/dispatch, deliberately separate from `llmCaller.js`'s. `addToCalendar`, `unlockDoor`, and `getLockStatus` are excluded on purpose. Errors are caught inside `handleGuindex` and reported to the user over WhatsApp, since there's nowhere else to surface them.
 
 ## Operational notes
 

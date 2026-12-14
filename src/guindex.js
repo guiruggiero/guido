@@ -24,6 +24,10 @@ import {
     definition as lockDoorDef,
     handler as lockDoorHandler,
 } from "./tools/lockDoor.js";
+import {
+    definition as setOnAirSignDef,
+    handler as setOnAirSignHandler,
+} from "./tools/setOnAirSign.js";
 
 // Initialize Gemini client
 const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
@@ -35,6 +39,7 @@ const guindexFunctionDeclarations = [
     addToTrelloDef,
     trackFlightDef,
     lockDoorDef,
+    setOnAirSignDef,
 ];
 const guindexToolHandlers = {
     [addReminderDef.name]: addReminderHandler,
@@ -42,6 +47,7 @@ const guindexToolHandlers = {
     [addToTrelloDef.name]: addToTrelloHandler,
     [trackFlightDef.name]: trackFlightHandler,
     [lockDoorDef.name]: lockDoorHandler,
+    [setOnAirSignDef.name]: setOnAirSignHandler,
 };
 
 // Builds a human-friendly confirmation from the tool result
@@ -61,6 +67,8 @@ function formatConfirmation(toolName, result) {
                 `⚠️ ${result.note}`;
         case lockDoorDef.name:
             return "✅ Front door locked";
+        case setOnAirSignDef.name:
+            return `✅ On Air sign ${result.state}${result.minutes ? ` for ${result.minutes} min` : ""}`;
         default:
             return `✅ Done: ${toolName}`;
     }
