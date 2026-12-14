@@ -56,6 +56,14 @@ import {
     definition as editTrelloCardDef,
     handler as editTrelloCardHandler,
 } from "./tools/editTrelloCard.js";
+import {
+    definition as getOnAirSignDef,
+    handler as getOnAirSignHandler,
+} from "./tools/getOnAirSign.js";
+import {
+    definition as setOnAirSignDef,
+    handler as setOnAirSignHandler,
+} from "./tools/setOnAirSign.js";
 
 // Initialize Gemini client
 const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
@@ -75,6 +83,8 @@ const functionDeclarations = [
     addToTrelloDef,
     searchTrelloCardsDef,
     editTrelloCardDef,
+    getOnAirSignDef,
+    setOnAirSignDef,
 ];
 const toolHandlers = {
     [addToCalendarDef.name]: addToCalendarHandler,
@@ -90,6 +100,8 @@ const toolHandlers = {
     [addToTrelloDef.name]: addToTrelloHandler,
     [searchTrelloCardsDef.name]: searchTrelloCardsHandler,
     [editTrelloCardDef.name]: editTrelloCardHandler,
+    [getOnAirSignDef.name]: getOnAirSignHandler,
+    [setOnAirSignDef.name]: setOnAirSignHandler,
 };
 
 // Model configuration
